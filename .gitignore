@@ -8,6 +8,7 @@ pnpm-debug.log*
 # Env / secrets
 .env
 .env.*
+!.env.example
 *.pem
 *.key
 
@@ -19,6 +20,14 @@ logs/
 dist/
 build/
 .out/
+.next/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/
+artifacts/
 
 # VS Code
 .vscode/
+
+.vercel

@@ -1,0 +1,7 @@
+artifacts/
+legacy-static/
+backend/
+*.tsbuildinfo
+coverage/
+test-results/
+playwright-report/

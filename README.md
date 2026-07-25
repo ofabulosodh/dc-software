@@ -1,26 +1,24 @@
-# DC Software – Personal Portfolio Website
+# DC Software — Cinematic Redesign
 
-Personal website built with HTML, CSS, and JavaScript.  
-This project was created to showcase my skills, services, and projects as a software developer.
+Reconstrução institucional da DC Software em Next.js, TypeScript e Tailwind CSS.
 
-Live Demo
-https://dc-software.vercel.app
+## Execução local
 
-Technologies Used
-- HTML
-- CSS
-- JavaScript
+1. Instale as dependências com `npm install`.
+2. Copie `.env.example` para `.env.local` e preencha somente as integrações que serão usadas.
+3. Execute `npm run dev`.
+4. Acesse `http://localhost:3000`.
 
-Project Structure
-- `index.html` – main page  
-- Additional pages for content and navigation  
-- `assets/` – images, styles, and static files  
+Sem credenciais de e-mail ou OpenAI, o site mantém o fallback público para o backend da Aura e para o WhatsApp.
 
-About the Project
-This is a personal portfolio project focused on front-end development.  
-It highlights clean layout, responsive design, and basic JavaScript interactions.
+## Qualidade
 
-The goal of this project is to demonstrate my practical skills in web development and serve as an online portfolio.
+- `npm run lint`
+- `npm run typecheck`
+- `npm run test`
+- `npm run build`
+- `npm run check`
 
-Contact
-- GitHub: https://github.com/ofabulosodh
+## Estrutura anterior
+
+O site HTML/CSS/JavaScript original está preservado integralmente em `legacy-static/`. O backend Express original continua em `backend/` e foi mantido por compatibilidade.
