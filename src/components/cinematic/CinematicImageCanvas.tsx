@@ -331,33 +331,6 @@ function ImagePlane({
   );
 }
 
-function MobileFrameBudget({ enabled }: { enabled: boolean }) {
-  const setDpr = useThree((state) => state.setDpr);
-  const sampleRef = useRef({ frames: 0, elapsed: 0, dpr: 1 });
-
-  useFrame((_, delta) => {
-    if (!enabled) return;
-
-    const sample = sampleRef.current;
-    sample.frames += 1;
-    sample.elapsed += Math.min(delta, 0.08);
-    if (sample.frames < 90) return;
-
-    const averageFrame = sample.elapsed / sample.frames;
-    const nextDpr =
-      averageFrame > 1 / 38 ? 0.85 : averageFrame < 1 / 52 ? 1 : sample.dpr;
-
-    if (nextDpr !== sample.dpr) {
-      sample.dpr = nextDpr;
-      setDpr(nextDpr);
-    }
-    sample.frames = 0;
-    sample.elapsed = 0;
-  });
-
-  return null;
-}
-
 export default function CinematicImageCanvas({
   visualStateRef,
   pointerRef,
@@ -373,9 +346,7 @@ export default function CinematicImageCanvas({
   const onReady = useCallback(() => setReady(true), []);
   const mobile =
     typeof window !== "undefined" &&
-    window.matchMedia(
-      "(max-width: 760px), (pointer: coarse) and (max-width: 960px)",
-    ).matches;
+    window.matchMedia("(max-width: 760px)").matches;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -413,7 +384,7 @@ export default function CinematicImageCanvas({
       <Canvas
         orthographic
         camera={{ position: [0, 0, 1], zoom: 1 }}
-        dpr={mobile ? [0.85, 1] : tier === "high" ? [1, 1.35] : 1}
+        dpr={tier === "high" ? [1, 1.35] : 1}
         frameloop={active ? "always" : "never"}
         fallback={null}
         gl={{
@@ -422,7 +393,6 @@ export default function CinematicImageCanvas({
           powerPreference: "high-performance",
         }}
       >
-        <MobileFrameBudget enabled={mobile} />
         <Suspense fallback={null}>
           <ImagePlane
             visualStateRef={visualStateRef}

@@ -27,9 +27,7 @@ function detectProfile(): PerformanceProfile {
   const reducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
-  const mobile = window.matchMedia(
-    "(max-width: 760px), (pointer: coarse) and (max-width: 960px)",
-  ).matches;
+  const mobile = window.matchMedia("(max-width: 760px)").matches;
   const cores = navigator.hardwareConcurrency || 4;
   const memory =
     "deviceMemory" in navigator && typeof navigator.deviceMemory === "number"

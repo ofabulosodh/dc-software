@@ -6,8 +6,6 @@ import type { CSSProperties } from "react";
 import { cinematicAssets } from "@/config/cinematic-assets";
 
 const SESSION_KEY = "dc-cinematic-loader-seen";
-const COMPACT_MEDIA =
-  "(max-width: 760px), (pointer: coarse) and (max-width: 960px)";
 const FULL_TIMING = {
   minimum: 1280,
   maximum: 1300,
@@ -40,7 +38,7 @@ function preloadImage(src: string) {
 }
 
 function preloadPrimaryImages(full: boolean) {
-  const compact = window.matchMedia(COMPACT_MEDIA).matches;
+  const compact = window.matchMedia("(max-width: 760px)").matches;
   const suffix = compact ? "-mobile.webp" : ".webp";
   const images = full
     ? primaryImages
@@ -89,43 +87,20 @@ function rememberLoader() {
   }
 }
 
-function OfficialLogo() {
+function OfficialLogo({ decorative = false }: { decorative?: boolean }) {
   return (
     <svg
       className="site-loader__logo"
-      viewBox="0 0 706 353"
-      role="img"
-      aria-label="DC Software"
+      viewBox="0 0 738 368"
+      role={decorative ? undefined : "img"}
+      aria-hidden={decorative || undefined}
+      aria-label={decorative ? undefined : "DC Software"}
     >
-      <defs>
-        <linearGradient
-          id="site-loader-logo-gradient"
-          x1="260"
-          y1="84"
-          x2="445"
-          y2="204"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor="#19bbff" />
-          <stop offset="0.46" stopColor="#4050ff" />
-          <stop offset="1" stopColor="#a044ea" />
-        </linearGradient>
-      </defs>
-      <use
-        className="site-loader__logo-part site-loader__logo-part--symbol-ghost"
-        href="/assets/img/logo-loader.svg#dc-symbol"
-      />
-      <use
-        className="site-loader__logo-part site-loader__logo-part--symbol"
-        href="/assets/img/logo-loader.svg#dc-symbol"
-      />
-      <use
-        className="site-loader__logo-part site-loader__logo-part--wordmark-ghost"
-        href="/assets/img/logo-loader.svg#dc-wordmark"
-      />
-      <use
-        className="site-loader__logo-part site-loader__logo-part--wordmark"
-        href="/assets/img/logo-loader.svg#dc-wordmark"
+      <image
+        href="/assets/img/logo.png"
+        width="738"
+        height="368"
+        preserveAspectRatio="xMidYMid meet"
       />
     </svg>
   );
@@ -184,13 +159,7 @@ export function SiteLoader() {
           { weight: 0.18, promise: document.fonts.ready },
           {
             weight: 0.16,
-            promise: preloadImage(
-              `${cinematicAssets.loader}${
-                window.matchMedia(COMPACT_MEDIA).matches
-                  ? "-mobile.webp"
-                  : ".webp"
-              }`,
-            ),
+            promise: preloadImage(`${cinematicAssets.loader}.webp`),
           },
           { weight: 0.42, promise: preloadPrimaryImages(true) },
           { weight: 0.24, promise: waitForWebGLReady() },
@@ -271,7 +240,18 @@ export function SiteLoader() {
       <span className="site-loader__energy" aria-hidden="true" />
       <span className="site-loader__flare" aria-hidden="true" />
       <div className="site-loader__brand" aria-label="DC Software">
-        <OfficialLogo />
+        <span className="site-loader__logo-layer site-loader__logo-layer--symbol-ghost">
+          <OfficialLogo decorative />
+        </span>
+        <span className="site-loader__logo-layer site-loader__logo-layer--symbol">
+          <OfficialLogo decorative />
+        </span>
+        <span className="site-loader__logo-layer site-loader__logo-layer--wordmark-ghost">
+          <OfficialLogo decorative />
+        </span>
+        <span className="site-loader__logo-layer site-loader__logo-layer--wordmark">
+          <OfficialLogo decorative />
+        </span>
         <span className="site-loader__brand-core" aria-hidden="true" />
       </div>
     </div>
