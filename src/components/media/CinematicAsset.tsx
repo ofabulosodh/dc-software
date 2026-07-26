@@ -20,12 +20,12 @@ export function CinematicAsset({
   return (
     <picture className={className} style={style}>
       <source
-        media="(max-width: 760px)"
+        media="(max-width: 760px), (pointer: coarse) and (max-width: 960px)"
         type="image/avif"
         srcSet={`${src}-mobile.avif`}
       />
       <source
-        media="(max-width: 760px)"
+        media="(max-width: 760px), (pointer: coarse) and (max-width: 960px)"
         type="image/webp"
         srcSet={`${src}-mobile.webp`}
       />
