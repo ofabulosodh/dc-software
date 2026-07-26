@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { cinematicAssets } from "@/config/cinematic-assets";
+import { Logo } from "@/components/layout/Logo";
 
 const SESSION_KEY = "dc-cinematic-loader-seen";
 const FULL_TIMING = {
@@ -15,6 +16,16 @@ const BRIEF_TIMING = {
   minimum: 390,
   maximum: 520,
   exit: 320,
+};
+const MOBILE_TIMING = {
+  minimum: 620,
+  maximum: 780,
+  exit: 240,
+};
+const MOBILE_BRIEF_TIMING = {
+  minimum: 260,
+  maximum: 380,
+  exit: 180,
 };
 
 const primaryImages = [
@@ -38,7 +49,7 @@ function preloadImage(src: string) {
 }
 
 function preloadPrimaryImages(full: boolean) {
-  const compact = window.matchMedia("(max-width: 760px)").matches;
+  const compact = window.matchMedia("(max-width: 767px)").matches;
   const suffix = compact ? "-mobile.webp" : ".webp";
   const images = full
     ? primaryImages
@@ -112,7 +123,7 @@ export function SiteLoader() {
   const [visible, setVisible] = useState(isHome);
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<"loading" | "opening">("loading");
-  const [variant, setVariant] = useState<"full" | "brief">("full");
+  const [variant, setVariant] = useState<"full" | "brief" | "mobile">("full");
   const startedAt = useRef(0);
 
   useEffect(() => {
@@ -124,9 +135,16 @@ export function SiteLoader() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
+    const compact = window.matchMedia("(max-width: 767px)").matches;
     const seen = hasSeenLoader();
-    const nextVariant = seen ? "brief" : "full";
-    const timing = seen ? BRIEF_TIMING : FULL_TIMING;
+    const nextVariant = compact ? "mobile" : seen ? "brief" : "full";
+    const timing = compact
+      ? seen
+        ? MOBILE_BRIEF_TIMING
+        : MOBILE_TIMING
+      : seen
+        ? BRIEF_TIMING
+        : FULL_TIMING;
 
     if (reducedMotion) {
       document.documentElement.dataset.siteLoading = "false";
@@ -149,22 +167,30 @@ export function SiteLoader() {
     document.documentElement.dataset.introVariant = nextVariant;
     delete document.documentElement.dataset.introComplete;
 
-    const tasks = seen
+    const tasks = compact
       ? [
-          { weight: 0.3, promise: document.fonts.ready },
-          { weight: 0.35, promise: preloadPrimaryImages(false) },
-          { weight: 0.35, promise: waitForWebGLReady() },
-        ]
-      : [
-          { weight: 0.18, promise: document.fonts.ready },
+          { weight: 0.35, promise: document.fonts.ready },
           {
-            weight: 0.16,
-            promise: preloadImage(`${cinematicAssets.loader}.webp`),
+            weight: 0.65,
+            promise: preloadImage(`${cinematicAssets.hero}-mobile.webp`),
           },
-          { weight: 0.42, promise: preloadPrimaryImages(true) },
-          { weight: 0.24, promise: waitForWebGLReady() },
-        ];
-    let completedWeight = seen ? 0.18 : 0;
+        ]
+      : seen
+        ? [
+            { weight: 0.3, promise: document.fonts.ready },
+            { weight: 0.35, promise: preloadPrimaryImages(false) },
+            { weight: 0.35, promise: waitForWebGLReady() },
+          ]
+        : [
+            { weight: 0.18, promise: document.fonts.ready },
+            {
+              weight: 0.16,
+              promise: preloadImage(`${cinematicAssets.loader}.webp`),
+            },
+            { weight: 0.42, promise: preloadPrimaryImages(true) },
+            { weight: 0.24, promise: waitForWebGLReady() },
+          ];
+    let completedWeight = !compact && seen ? 0.18 : 0;
 
     const tracked = tasks.map(({ promise, weight }) =>
       Promise.resolve(promise)
@@ -239,6 +265,9 @@ export function SiteLoader() {
       <div className="site-loader__shade" aria-hidden="true" />
       <span className="site-loader__energy" aria-hidden="true" />
       <span className="site-loader__flare" aria-hidden="true" />
+      <div className="site-loader__mobile-brand">
+        <Logo priority />
+      </div>
       <div className="site-loader__brand" aria-label="DC Software">
         <span className="site-loader__logo-layer site-loader__logo-layer--symbol-ghost">
           <OfficialLogo decorative />

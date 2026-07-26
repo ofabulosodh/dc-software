@@ -21,6 +21,15 @@ export function AuraPresence() {
   const presenceRef = useRef<HTMLDivElement>(null);
   const previousIntent = useRef(journey.intent);
   const [contextChanged, setContextChanged] = useState(false);
+  const [compact, setCompact] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const syncViewport = () => setCompact(media.matches);
+    syncViewport();
+    media.addEventListener("change", syncViewport);
+    return () => media.removeEventListener("change", syncViewport);
+  }, []);
 
   useEffect(() => {
     if (previousIntent.current === journey.intent) return;
@@ -69,7 +78,7 @@ export function AuraPresence() {
         onPointerMove={onPointerMove}
         onPointerLeave={onPointerLeave}
       >
-        <AuraFallback mode={state.mode} />
+        {!compact ? <AuraFallback mode={state.mode} /> : null}
         <button
           type="button"
           className="aura-presence__invitation"

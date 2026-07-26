@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CinematicExperience } from "@/components/cinematic/CinematicExperience";
+import { ResponsiveCinematicExperience } from "@/components/cinematic/ResponsiveCinematicExperience";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
@@ -32,7 +32,7 @@ export default function HomePage() {
     <>
       <JsonLd data={serviceJsonLd} />
       <main id="conteudo">
-        <CinematicExperience />
+        <ResponsiveCinematicExperience />
       </main>
     </>
   );

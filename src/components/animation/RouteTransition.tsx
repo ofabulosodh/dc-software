@@ -11,8 +11,17 @@ export function RouteTransition() {
   const pathname = usePathname();
   const router = useRouter();
   const [phase, setPhase] = useState<TransitionPhase>("idle");
+  const [desktop, setDesktop] = useState(false);
   const timeoutRef = useRef<number | null>(null);
   const previousPathname = useRef(pathname);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 768px)");
+    const syncViewport = () => setDesktop(media.matches);
+    syncViewport();
+    media.addEventListener("change", syncViewport);
+    return () => media.removeEventListener("change", syncViewport);
+  }, []);
 
   useEffect(() => {
     if (previousPathname.current === pathname) return;
@@ -69,10 +78,12 @@ export function RouteTransition() {
 
   return (
     <div className="route-transition" data-phase={phase} aria-hidden="true">
-      <CinematicAsset
-        src={cinematicAssets.loader}
-        className="route-transition__material"
-      />
+      {desktop ? (
+        <CinematicAsset
+          src={cinematicAssets.loader}
+          className="route-transition__material"
+        />
+      ) : null}
       <div className="route-transition__glow" />
     </div>
   );
