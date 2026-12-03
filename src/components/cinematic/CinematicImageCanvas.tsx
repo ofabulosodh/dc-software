@@ -331,22 +331,30 @@ function ImagePlane({
   );
 }
 
+function CompactFrameBudget() {
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => {
+    const timer = window.setInterval(() => invalidate(), 1000 / 24);
+    return () => window.clearInterval(timer);
+  }, [invalidate]);
+  return null;
+}
+
 export default function CinematicImageCanvas({
   visualStateRef,
   pointerRef,
   tier,
+  compact,
 }: {
   visualStateRef: MutableRefObject<CinematicVisualState>;
   pointerRef: MutableRefObject<{ x: number; y: number }>;
   tier: PerformanceTier;
+  compact: boolean;
 }) {
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const onReady = useCallback(() => setReady(true), []);
-  const mobile =
-    typeof window !== "undefined" &&
-    window.matchMedia("(max-width: 760px)").matches;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -366,10 +374,16 @@ export default function CinematicImageCanvas({
       );
     };
 
+    const onContextLost = () => setReady(false);
+    const onContextRestored = () => setReady(true);
+    root.addEventListener("webglcontextlost", onContextLost, true);
+    root.addEventListener("webglcontextrestored", onContextRestored, true);
     observer.observe(root);
     document.addEventListener("visibilitychange", onVisibilityChange);
     return () => {
       observer.disconnect();
+      root.removeEventListener("webglcontextlost", onContextLost, true);
+      root.removeEventListener("webglcontextrestored", onContextRestored, true);
       document.removeEventListener("visibilitychange", onVisibilityChange);
     };
   }, []);
@@ -384,20 +398,21 @@ export default function CinematicImageCanvas({
       <Canvas
         orthographic
         camera={{ position: [0, 0, 1], zoom: 1 }}
-        dpr={tier === "high" ? [1, 1.35] : 1}
-        frameloop={active ? "always" : "never"}
+        dpr={compact ? 0.85 : tier === "high" ? [1, 1.35] : 1}
+        frameloop={active ? (compact ? "demand" : "always") : "never"}
         fallback={null}
         gl={{
           alpha: false,
           antialias: tier === "high",
-          powerPreference: "high-performance",
+          powerPreference: compact ? "default" : "high-performance",
         }}
       >
+        {compact && active ? <CompactFrameBudget /> : null}
         <Suspense fallback={null}>
           <ImagePlane
             visualStateRef={visualStateRef}
             pointerRef={pointerRef}
-            mobile={mobile}
+            mobile={compact}
             onReady={onReady}
           />
         </Suspense>

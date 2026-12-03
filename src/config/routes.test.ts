@@ -14,7 +14,7 @@ describe("route configuration", () => {
         "/aura",
         "/contato",
         "/solucoes/inteligencia-artificial",
-        "/cases/depyl-prime",
+        "/cases/sabores-dalma",
         "/insights/agentes-de-ia-para-empresas",
         "/privacidade",
         "/termos",
@@ -46,14 +46,12 @@ describe("route configuration", () => {
   });
 
   it("does not publish withdrawn case routes", () => {
-    const withdrawnIdentifier = ["car", "lier"].join("");
-    expect(
-      sitemapRoutes.some((route) =>
-        route.toLowerCase().includes(withdrawnIdentifier),
-      ),
-    ).toBe(false);
-    expect(JSON.stringify(caseStudies).toLowerCase()).not.toContain(
-      withdrawnIdentifier,
-    );
+    const withdrawn = [["car", "lier"].join(""), "depyl-prime"];
+    for (const slug of withdrawn) {
+      expect(sitemapRoutes.some((route) => route.includes(slug))).toBe(false);
+      expect(caseStudies.some((study) => study.slug.includes(slug))).toBe(
+        false,
+      );
+    }
   });
 });

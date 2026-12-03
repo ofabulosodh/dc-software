@@ -5,6 +5,7 @@ import { Component, useRef, type ReactNode } from "react";
 import { useAura } from "@/components/aura-presence/AuraContextProvider";
 import { CinematicOverlay } from "./CinematicOverlay";
 import { useCinematicTimeline } from "./useCinematicTimeline";
+import { useCompactCinematicTimeline } from "./useCompactCinematicTimeline";
 import { usePerformanceTier } from "./usePerformanceTier";
 import type { CinematicVisualState } from "./CinematicImageCanvas";
 
@@ -47,21 +48,30 @@ export function CinematicExperience() {
     rootRef,
     visualStateRef,
     pointerRef,
-    reducedMotion: !profile.ready || profile.reducedMotion,
+    reducedMotion: !profile.ready || profile.compact || profile.staticVisuals,
     setAuraMode: setNarrativeMode,
     observeJourney,
   });
+
+  useCompactCinematicTimeline(
+    rootRef,
+    visualStateRef,
+    profile.compact && profile.webgl,
+  );
 
   return (
     <section
       ref={rootRef}
       className={`cinematic-experience ${
-        profile.reducedMotion ? "cinematic-experience--reduced" : ""
+        profile.staticVisuals ? "cinematic-experience--reduced" : ""
       }`}
       data-performance-tier={profile.tier}
+      data-cinematic-mode={
+        profile.webgl ? (profile.compact ? "compact" : "full") : "static"
+      }
       aria-label="Experiência cinematográfica DC Software"
     >
-      {profile.ready && profile.webgl && !profile.reducedMotion ? (
+      {profile.ready && profile.webgl ? (
         <div className="cinematic-webgl-stage" aria-hidden="true">
           <div className="cinematic-webgl-stage__sticky">
             <CanvasFallback>
@@ -69,6 +79,7 @@ export function CinematicExperience() {
                 visualStateRef={visualStateRef}
                 pointerRef={pointerRef}
                 tier={profile.tier}
+                compact={profile.compact}
               />
             </CanvasFallback>
           </div>

@@ -25,7 +25,6 @@ export const auraContextLabels: Record<AuraRouteContext, string> = {
   experiences: "sites e experiências digitais",
   aura: "a arquitetura da Aura",
   cases: "os cases da DC Software",
-  "case-depyl-prime": "o case Depyl Prime",
   "case-dra-luiza": "o case Dra. Luiza Barra de Andrade",
   "case-janessandra-melo": "o case Janessandra Melo",
   contact: "o início de um novo projeto",

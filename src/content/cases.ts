@@ -2,32 +2,6 @@ import type { CaseStudy } from "@/types/content";
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "depyl-prime",
-    serviceSlug: "automacoes",
-    liveUrl: "https://www.depylprime.com.br/",
-    title: "Depyl Prime",
-    category: "Automação de atendimento e operação",
-    summary:
-      "Uma estrutura para organizar cidades, procedimentos, agenda, clientes e confirmações dentro do fluxo de atendimento.",
-    challenge:
-      "Conectar as informações que orientam o atendimento a uma operação com diferentes cidades, procedimentos e momentos de agenda, preservando clareza para a equipe.",
-    architecture: [
-      "Entrada e identificação da necessidade",
-      "Organização por cidade e procedimento",
-      "Consulta e encaminhamento para agenda",
-      "Registro de cliente e confirmação",
-      "Integração com a operação",
-    ],
-    flows: [
-      "Atendimento",
-      "Cidades",
-      "Procedimentos",
-      "Agenda",
-      "Clientes",
-      "Confirmações",
-    ],
-  },
-  {
     slug: "dra-luiza",
     liveUrl: "https://www.draluizabarradeandrade.com.br/",
     serviceSlug: "sites-e-experiencias",

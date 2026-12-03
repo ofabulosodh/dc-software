@@ -2976,6 +2976,30 @@ main:not(:has(.cinematic-experience)) {
     width: min(19rem, 76vw);
   }
 
+  .cinematic-webgl-stage__sticky::after {
+    background: linear-gradient(
+      to top,
+      rgb(3 3 5 / 96%) 2%,
+      rgb(3 3 5 / 62%) 38%,
+      transparent 80%
+    );
+    opacity: 0;
+    transition: opacity 700ms ease;
+  }
+
+  .cinematic-webgl-stage__sticky:has([data-ready="true"])::after {
+    opacity: 1;
+  }
+
+  .cinematic-experience[data-cinematic-mode="compact"] .cinematic-copy,
+  .cinematic-experience[data-cinematic-mode="compact"]
+    .cinematic-cases__content,
+  .cinematic-experience[data-cinematic-mode="compact"]
+    .cinematic-process__content {
+    position: relative;
+    z-index: 4;
+  }
+
   .cinematic-core-sequence {
     height: auto;
     display: grid;

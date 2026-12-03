@@ -53,7 +53,6 @@ export const auraRouteContexts = [
   "experiences",
   "aura",
   "cases",
-  "case-depyl-prime",
   "case-dra-luiza",
   "case-janessandra-melo",
   "contact",

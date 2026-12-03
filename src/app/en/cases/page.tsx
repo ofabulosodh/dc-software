@@ -16,11 +16,6 @@ export const metadata: Metadata = createEnglishMetadata({
 });
 
 const englishCases: Record<string, { category: string; summary: string }> = {
-  "depyl-prime": {
-    category: "Customer-service automation",
-    summary:
-      "An intake flow that organizes services, locations, scheduling and confirmations for the team.",
-  },
   "dra-luiza": {
     category: "Website and local search",
     summary:

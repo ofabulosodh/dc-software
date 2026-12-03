@@ -18,7 +18,6 @@ const CONTEXT_GUIDANCE = {
   experiences: "O visitante está explorando sites e experiências digitais.",
   aura: "O visitante está conhecendo a arquitetura da Aura.",
   cases: "O visitante está explorando os cases da DC Software.",
-  "case-depyl-prime": "O visitante está observando o case Depyl Prime.",
   "case-dra-luiza":
     "O visitante está observando o case Dra. Luiza Barra de Andrade.",
   "case-janessandra-melo":

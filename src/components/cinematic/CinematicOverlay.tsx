@@ -65,6 +65,7 @@ export function CinematicOverlay() {
           <section
             className="cinematic-chapter cinematic-hero"
             data-cinematic-chapter
+            data-compact-scene="0"
             aria-labelledby="cinematic-title"
           >
             <div className="cinematic-copy cinematic-copy--left">
@@ -92,6 +93,7 @@ export function CinematicOverlay() {
             id="manifesto"
             className="cinematic-chapter cinematic-manifesto"
             data-cinematic-chapter
+            data-compact-scene="0"
             aria-label="Manifesto"
           >
             <div className="cinematic-copy cinematic-copy--left">
@@ -110,6 +112,7 @@ export function CinematicOverlay() {
           <section
             className="cinematic-chapter cinematic-intelligence"
             data-cinematic-chapter
+            data-compact-scene="1"
             aria-labelledby="intelligence-title"
           >
             <div className="cinematic-copy cinematic-copy--left">

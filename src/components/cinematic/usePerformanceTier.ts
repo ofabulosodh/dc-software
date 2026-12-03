@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import {
   compactViewport,
-  prefersLightVisuals,
+  getDataConnection,
+  prefersStaticVisuals,
   reducedMotion,
 } from "@/lib/visual-preferences";
 
@@ -11,7 +12,8 @@ export type PerformanceTier = "high" | "medium" | "low";
 
 type PerformanceProfile = {
   tier: PerformanceTier;
-  reducedMotion: boolean;
+  compact: boolean;
+  staticVisuals: boolean;
   webgl: boolean;
   ready: boolean;
 };
@@ -32,7 +34,7 @@ function supportsWebGL() {
 
 function detectProfile(hasWebGL: () => boolean): PerformanceProfile {
   const mobile = window.matchMedia(compactViewport).matches;
-  const lite = prefersLightVisuals();
+  const staticVisuals = prefersStaticVisuals();
   const cores = navigator.hardwareConcurrency || 4;
   const memory =
     "deviceMemory" in navigator && typeof navigator.deviceMemory === "number"
@@ -45,8 +47,9 @@ function detectProfile(hasWebGL: () => boolean): PerformanceProfile {
 
   return {
     tier,
-    reducedMotion: lite,
-    webgl: !lite && hasWebGL(),
+    compact: mobile,
+    staticVisuals,
+    webgl: !staticVisuals && hasWebGL(),
     ready: true,
   };
 }
@@ -54,7 +57,8 @@ function detectProfile(hasWebGL: () => boolean): PerformanceProfile {
 export function usePerformanceTier() {
   const [profile, setProfile] = useState<PerformanceProfile>({
     tier: "low",
-    reducedMotion: false,
+    compact: false,
+    staticVisuals: false,
     webgl: false,
     ready: false,
   });
@@ -62,6 +66,7 @@ export function usePerformanceTier() {
   useEffect(() => {
     const motionQuery = window.matchMedia(reducedMotion);
     const compactQuery = window.matchMedia(compactViewport);
+    const connection = getDataConnection();
     let frame = 0;
     let webgl: boolean | undefined;
     const update = () => {
@@ -73,10 +78,12 @@ export function usePerformanceTier() {
     update();
     motionQuery.addEventListener("change", update);
     compactQuery.addEventListener("change", update);
+    connection?.addEventListener("change", update);
     return () => {
       window.cancelAnimationFrame(frame);
       motionQuery.removeEventListener("change", update);
       compactQuery.removeEventListener("change", update);
+      connection?.removeEventListener("change", update);
     };
   }, []);
 

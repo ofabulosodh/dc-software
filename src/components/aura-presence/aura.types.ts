@@ -26,7 +26,6 @@ export type AuraRouteContext =
   | "experiences"
   | "aura"
   | "cases"
-  | "case-depyl-prime"
   | "case-dra-luiza"
   | "case-janessandra-melo"
   | "contact"

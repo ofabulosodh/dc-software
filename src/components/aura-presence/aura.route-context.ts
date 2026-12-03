@@ -14,7 +14,6 @@ export function getAuraRouteContext(pathname: string | null): AuraRouteContext {
     return "experiences";
   }
   if (pathname.startsWith("/aura")) return "aura";
-  if (pathname.startsWith("/cases/depyl-prime")) return "case-depyl-prime";
   if (pathname.startsWith("/cases/dra-luiza")) return "case-dra-luiza";
   if (pathname.startsWith("/cases/janessandra-melo")) {
     return "case-janessandra-melo";

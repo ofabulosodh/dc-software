@@ -1,15 +1,21 @@
 export const compactViewport = "(max-width: 760px)";
 export const reducedMotion = "(prefers-reduced-motion: reduce)";
 
-export function prefersLightVisuals() {
-  const connection = (
+export function getDataConnection() {
+  return (
     navigator as Navigator & {
-      connection?: { saveData?: boolean };
+      connection?: EventTarget & { saveData?: boolean };
     }
   ).connection;
+}
+
+export function prefersStaticVisuals() {
   return (
-    window.matchMedia(compactViewport).matches ||
     window.matchMedia(reducedMotion).matches ||
-    connection?.saveData === true
+    getDataConnection()?.saveData === true
   );
+}
+
+export function prefersLightVisuals() {
+  return window.matchMedia(compactViewport).matches || prefersStaticVisuals();
 }
