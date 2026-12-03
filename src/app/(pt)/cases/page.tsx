@@ -9,9 +9,9 @@ import { caseStudies } from "@/content/cases";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Cases — Estruturas construídas",
+  title: "Portfólio de sites, sistemas e automações",
   description:
-    "Cases da DC Software apresentados por seus desafios, fluxos e arquitetura, sem métricas ou interfaces inventadas.",
+    "Conheça projetos da DC Software em sites, cardápios digitais e automação de atendimento. Veja o desafio, a solução e o que foi entregue em cada projeto.",
   path: "/cases",
   englishPath: "/en/cases",
 });
@@ -30,7 +30,7 @@ export default function CasesPage() {
             na estrutura.
           </>
         }
-        description="Apresentamos o que foi organizado e conectado. Cada projeto revela o contexto, a arquitetura construída e o caminho que passou a existir."
+        description="Conheça os sites, sistemas e automações da DC Software pelo que cada projeto resolveu."
       >
         <Breadcrumbs
           items={[
@@ -78,7 +78,8 @@ export default function CasesPage() {
                   </div>
                 </div>
                 <Link href={`/cases/${caseStudy.slug}`}>
-                  Abrir case <span aria-hidden="true">↗</span>
+                  Ver projeto: {caseStudy.title}{" "}
+                  <span aria-hidden="true">↗</span>
                 </Link>
               </div>
             </article>

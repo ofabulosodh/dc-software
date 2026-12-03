@@ -941,12 +941,7 @@ html[data-intro-opening="true"] .cinematic-core-sequence__visual {
   overflow: clip;
   padding-bottom: 0.08em;
   margin-bottom: -0.08em;
-  margin-inline-end: 0.22em;
   vertical-align: bottom;
-}
-
-.cinematic-title__word:last-child {
-  margin-inline-end: 0;
 }
 
 .cinematic-title__word-inner {
@@ -2982,7 +2977,27 @@ main:not(:has(.cinematic-experience)) {
   }
 
   .cinematic-core-sequence {
-    height: 375svh;
+    height: auto;
+    display: grid;
+  }
+
+  .cinematic-core-sequence__visual,
+  .cinematic-core-sequence__chapters {
+    grid-area: 1 / 1;
+  }
+
+  .cinematic-core-sequence__chapters {
+    position: relative;
+  }
+
+  .cinematic-chapter > .cinematic-copy {
+    position: relative;
+    top: auto;
+    transform: none;
+  }
+
+  .cinematic-core-sequence__light {
+    display: none;
   }
 
   .cinematic-core-sequence__visual::after {
@@ -2996,8 +3011,9 @@ main:not(:has(.cinematic-experience)) {
   }
 
   .cinematic-chapter {
+    min-height: 100svh;
     align-items: end;
-    padding: calc(var(--header-height) + 5vh) 5vw 10vh;
+    padding: calc(var(--header-height) + 5vh) 5vw 8svh;
   }
 
   .cinematic-text-fades
@@ -3022,16 +3038,18 @@ main:not(:has(.cinematic-experience)) {
   }
 
   .cinematic-copy h1 {
-    font-size: clamp(3.5rem, 15.5vw, 5.8rem);
+    font-size: clamp(2.65rem, 12.8vw, 5.3rem);
+    line-height: 1.02;
   }
 
   .cinematic-copy h2,
   .cinematic-process h2 {
-    font-size: clamp(3rem, 13vw, 5rem);
+    font-size: clamp(2.3rem, 10.4vw, 4.6rem);
+    line-height: 1.02;
   }
 
   .cinematic-copy .cinematic-actions {
-    margin-bottom: 4.5rem;
+    margin-bottom: 0;
   }
 
   .cinematic-systems,
@@ -3039,7 +3057,7 @@ main:not(:has(.cinematic-experience)) {
   .cinematic-service,
   .cinematic-cases,
   .cinematic-final {
-    min-height: 128svh;
+    min-height: 100svh;
     align-items: end;
     padding: calc(var(--header-height) + 5vh) 5vw 10vh;
   }
@@ -3112,7 +3130,7 @@ main:not(:has(.cinematic-experience)) {
   }
 
   .cinematic-cases__list {
-    display: none;
+    display: grid;
   }
 
   .cinematic-process {
@@ -3179,7 +3197,8 @@ main:not(:has(.cinematic-experience)) {
 
   .cases-listing__copy h2,
   .insight-cover__copy h2 {
-    font-size: clamp(3rem, 13vw, 5rem);
+    font-size: clamp(2.3rem, 10.4vw, 4.6rem);
+    line-height: 1.02;
   }
 
   .cases-listing__story {
@@ -3293,7 +3312,8 @@ main:not(:has(.cinematic-experience)) {
 
   .solution-line h2,
   .insight-line h2 {
-    font-size: clamp(3rem, 13vw, 5rem);
+    font-size: clamp(2.3rem, 10.4vw, 4.6rem);
+    line-height: 1.02;
   }
 
   .aura-presence {

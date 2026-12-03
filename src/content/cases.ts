@@ -3,6 +3,8 @@ import type { CaseStudy } from "@/types/content";
 export const caseStudies: CaseStudy[] = [
   {
     slug: "depyl-prime",
+    serviceSlug: "automacoes",
+    liveUrl: "https://www.depylprime.com.br/",
     title: "Depyl Prime",
     category: "Automação de atendimento e operação",
     summary:
@@ -27,6 +29,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "dra-luiza",
+    liveUrl: "https://www.draluizabarradeandrade.com.br/",
+    serviceSlug: "sites-e-experiencias",
     title: "Dra. Luiza Barra de Andrade",
     category: "Site, SEO local e aquisição",
     summary:
@@ -44,6 +48,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "janessandra-melo",
+    serviceSlug: "sites-e-experiencias",
+    liveUrl: "https://www.janemelonutricionista.com.br/",
     title: "Janessandra Melo",
     category: "Arquitetura digital e autoridade",
     summary:
@@ -58,6 +64,24 @@ export const caseStudies: CaseStudy[] = [
       "SEO e jornada de contato",
     ],
     flows: ["Posicionamento", "Áreas", "Páginas", "Autoridade", "Contato"],
+  },
+  {
+    slug: "sabores-dalma",
+    title: "Sabores D’Alma",
+    category: "Cardápio digital e pedidos pelo WhatsApp",
+    summary:
+      "Cardápio digital para um café e restaurante de Barbacena. O cliente pode consultar preços, personalizar itens e montar o pedido antes de enviar pelo WhatsApp.",
+    challenge:
+      "Apresentar um cardápio amplo no celular e levar a seleção do cliente para o canal que a equipe já usa para receber pedidos.",
+    architecture: [
+      "Cardápio navegável por categoria",
+      "Itens com descrição, preço e opções de personalização",
+      "Resumo do pedido antes do envio",
+      "Envio do pedido pelo WhatsApp, com atendimento pela equipe",
+    ],
+    flows: ["Cardápio", "Categoria", "Personalização", "Resumo", "WhatsApp"],
+    serviceSlug: "sites-e-experiencias",
+    liveUrl: "https://www.saboresdalma.com.br/pedir",
   },
 ];
 

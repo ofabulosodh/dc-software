@@ -7,6 +7,8 @@ import { cinematicAssets } from "@/config/cinematic-assets";
 import { caseStudies, getCaseStudy } from "@/content/cases";
 import { createPageMetadata } from "@/lib/metadata";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return caseStudies.map((caseStudy) => ({ slug: caseStudy.slug }));
 }
@@ -21,7 +23,7 @@ export async function generateMetadata({
   if (!caseStudy) return {};
 
   return createPageMetadata({
-    title: `Case ${caseStudy.title}`,
+    title: `${caseStudy.title}: ${caseStudy.category}`,
     description: caseStudy.summary,
     path: `/cases/${caseStudy.slug}`,
   });

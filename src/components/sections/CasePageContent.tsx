@@ -57,14 +57,16 @@ export function CasePageContent({ caseStudy }: { caseStudy: CaseStudy }) {
             ))}
           </ol>
           <div className="case-architecture__note">
-            <p>
-              Este case descreve escopo e organização conhecidos. Nenhuma
-              métrica, resultado numérico ou reprodução de interface foi
-              inventada.
-            </p>
+            <p>{caseStudy.flows.join(" → ")}</p>
             <ArrowLink href="/contato" variant="primary">
-              Construir uma estrutura
+              Quero conversar sobre meu projeto
             </ArrowLink>
+            <ArrowLink href={`/solucoes/${caseStudy.serviceSlug}`}>
+              Conhecer esta solução
+            </ArrowLink>
+            {caseStudy.liveUrl ? (
+              <ArrowLink href={caseStudy.liveUrl}>Ver projeto no ar</ArrowLink>
+            ) : null}
           </div>
         </Container>
       </section>

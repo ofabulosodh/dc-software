@@ -39,6 +39,12 @@ describe("route configuration", () => {
     expect(new Set(sitemapRoutes).size).toBe(sitemapRoutes.length);
   });
 
+  it("includes one indexable route for each Portuguese case", () => {
+    expect(
+      sitemapRoutes.filter((route) => route.startsWith("/cases/")),
+    ).toEqual(caseStudies.map(({ slug }) => `/cases/${slug}`));
+  });
+
   it("does not publish withdrawn case routes", () => {
     const withdrawnIdentifier = ["car", "lier"].join("");
     expect(

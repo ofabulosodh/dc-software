@@ -5,15 +5,13 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, type ReactNode } from "react";
 import "lenis/dist/lenis.css";
+import { prefersLightVisuals } from "@/lib/visual-preferences";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function LenisProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    if (reducedMotion) return;
+    if (prefersLightVisuals()) return;
 
     const lenis = new Lenis({
       duration: 1.05,

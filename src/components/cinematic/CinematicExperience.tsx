@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRef } from "react";
+import { Component, useRef, type ReactNode } from "react";
 import { useAura } from "@/components/aura-presence/AuraContextProvider";
 import { CinematicOverlay } from "./CinematicOverlay";
 import { useCinematicTimeline } from "./useCinematicTimeline";
@@ -11,6 +11,21 @@ import type { CinematicVisualState } from "./CinematicImageCanvas";
 const CinematicImageCanvas = dynamic(() => import("./CinematicImageCanvas"), {
   ssr: false,
 });
+
+class CanvasFallback extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 export function CinematicExperience() {
   const rootRef = useRef<HTMLElement>(null);
@@ -32,7 +47,7 @@ export function CinematicExperience() {
     rootRef,
     visualStateRef,
     pointerRef,
-    reducedMotion: profile.reducedMotion,
+    reducedMotion: !profile.ready || profile.reducedMotion,
     setAuraMode: setNarrativeMode,
     observeJourney,
   });
@@ -49,11 +64,13 @@ export function CinematicExperience() {
       {profile.ready && profile.webgl && !profile.reducedMotion ? (
         <div className="cinematic-webgl-stage" aria-hidden="true">
           <div className="cinematic-webgl-stage__sticky">
-            <CinematicImageCanvas
-              visualStateRef={visualStateRef}
-              pointerRef={pointerRef}
-              tier={profile.tier}
-            />
+            <CanvasFallback>
+              <CinematicImageCanvas
+                visualStateRef={visualStateRef}
+                pointerRef={pointerRef}
+                tier={profile.tier}
+              />
+            </CanvasFallback>
           </div>
         </div>
       ) : null}

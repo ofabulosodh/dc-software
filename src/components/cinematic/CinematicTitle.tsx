@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 type CinematicTitleProps = {
   as: "h1" | "h2";
   children: string;
@@ -20,13 +22,17 @@ export function CinematicTitle({
   const visual = (
     <span className="cinematic-title__visual" aria-hidden="true">
       {words.map((word, index) => (
-        <span
-          className="cinematic-title__word"
-          data-title-hold={index >= holdFrom && holdLast > 0 ? "true" : "false"}
-          key={`${word}-${index}`}
-        >
-          <span className="cinematic-title__word-inner">{word}</span>
-        </span>
+        <Fragment key={`${word}-${index}`}>
+          {index > 0 ? " " : null}
+          <span
+            className="cinematic-title__word"
+            data-title-hold={
+              index >= holdFrom && holdLast > 0 ? "true" : "false"
+            }
+          >
+            <span className="cinematic-title__word-inner">{word}</span>
+          </span>
+        </Fragment>
       ))}
     </span>
   );

@@ -1,3 +1,5 @@
+import { caseStudies } from "@/content/cases";
+
 export const requiredPortugueseRoutes = [
   "/",
   "/solucoes",
@@ -7,9 +9,7 @@ export const requiredPortugueseRoutes = [
   "/solucoes/sites-e-experiencias",
   "/aura",
   "/cases",
-  "/cases/depyl-prime",
-  "/cases/dra-luiza",
-  "/cases/janessandra-melo",
+  ...caseStudies.map(({ slug }) => `/cases/${slug}` as const),
   "/sobre",
   "/insights",
   "/insights/agentes-de-ia-para-empresas",

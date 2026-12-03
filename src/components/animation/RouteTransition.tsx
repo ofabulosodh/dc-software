@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CinematicAsset } from "@/components/media/CinematicAsset";
 import { cinematicAssets } from "@/config/cinematic-assets";
+import { prefersLightVisuals } from "@/lib/visual-preferences";
 
 type TransitionPhase = "idle" | "covering" | "revealing";
 
@@ -17,14 +18,25 @@ export function RouteTransition() {
   useEffect(() => {
     if (previousPathname.current === pathname) return;
     previousPathname.current = pathname;
-    setPhase("revealing");
-    const timeout = window.setTimeout(() => setPhase("idle"), 620);
-    return () => window.clearTimeout(timeout);
+    let timeout = 0;
+    const frame = window.requestAnimationFrame(() => {
+      if (prefersLightVisuals()) {
+        setPhase("idle");
+        return;
+      }
+      setPhase("revealing");
+      timeout = window.setTimeout(() => setPhase("idle"), 620);
+    });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timeout);
+    };
   }, [pathname]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       if (
+        prefersLightVisuals() ||
         event.defaultPrevented ||
         event.button !== 0 ||
         event.metaKey ||

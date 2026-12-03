@@ -3,12 +3,12 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { cinematicAssets } from "@/config/cinematic-assets";
+import { prefersLightVisuals } from "@/lib/visual-preferences";
 
 const SESSION_KEY = "dc-cinematic-loader-seen";
 const FULL_TIMING = {
-  minimum: 1280,
-  maximum: 1300,
+  minimum: 770,
+  maximum: 900,
   exit: 500,
 };
 const BRIEF_TIMING = {
@@ -16,57 +16,6 @@ const BRIEF_TIMING = {
   maximum: 520,
   exit: 320,
 };
-
-const primaryImages = [
-  cinematicAssets.loader,
-  cinematicAssets.hero,
-  cinematicAssets.openCore,
-  cinematicAssets.systems,
-  cinematicAssets.aura,
-  cinematicAssets.sites,
-  cinematicAssets.cases,
-  cinematicAssets.final,
-];
-
-function preloadImage(src: string) {
-  return new Promise<void>((resolve) => {
-    const image = new window.Image();
-    image.onload = () => resolve();
-    image.onerror = () => resolve();
-    image.src = src;
-  });
-}
-
-function preloadPrimaryImages(full: boolean) {
-  const compact = window.matchMedia("(max-width: 760px)").matches;
-  const suffix = compact ? "-mobile.webp" : ".webp";
-  const images = full
-    ? primaryImages
-    : [cinematicAssets.loader, cinematicAssets.hero];
-
-  return Promise.allSettled(
-    images.map((src) => preloadImage(`${src}${suffix}`)),
-  );
-}
-
-function waitForWebGLReady() {
-  if (document.documentElement.dataset.webglReady === "true") {
-    return Promise.resolve();
-  }
-
-  return new Promise<void>((resolve) => {
-    let settled = false;
-    const complete = () => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timeout);
-      window.removeEventListener("dc:webgl-ready", complete);
-      resolve();
-    };
-    const timeout = window.setTimeout(complete, 1400);
-    window.addEventListener("dc:webgl-ready", complete, { once: true });
-  });
-}
 
 function hasSeenLoader() {
   try {
@@ -109,7 +58,7 @@ function OfficialLogo({ decorative = false }: { decorative?: boolean }) {
 export function SiteLoader() {
   const pathname = usePathname();
   const isHome = pathname === "/" || pathname === "/en";
-  const [visible, setVisible] = useState(isHome);
+  const [visible, setVisible] = useState(false);
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<"loading" | "opening">("loading");
   const [variant, setVariant] = useState<"full" | "brief">("full");
@@ -121,14 +70,11 @@ export function SiteLoader() {
       return;
     }
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     const seen = hasSeenLoader();
     const nextVariant = seen ? "brief" : "full";
     const timing = seen ? BRIEF_TIMING : FULL_TIMING;
 
-    if (reducedMotion) {
+    if (prefersLightVisuals()) {
       document.documentElement.dataset.siteLoading = "false";
       document.documentElement.dataset.introComplete = "true";
       const hideFrame = window.requestAnimationFrame(() => setVisible(false));
@@ -136,7 +82,6 @@ export function SiteLoader() {
     }
 
     let cancelled = false;
-    let finishing = false;
     let exitTimer = 0;
     const setupFrame = window.requestAnimationFrame(() => {
       setVisible(true);
@@ -149,37 +94,9 @@ export function SiteLoader() {
     document.documentElement.dataset.introVariant = nextVariant;
     delete document.documentElement.dataset.introComplete;
 
-    const tasks = seen
-      ? [
-          { weight: 0.3, promise: document.fonts.ready },
-          { weight: 0.35, promise: preloadPrimaryImages(false) },
-          { weight: 0.35, promise: waitForWebGLReady() },
-        ]
-      : [
-          { weight: 0.18, promise: document.fonts.ready },
-          {
-            weight: 0.16,
-            promise: preloadImage(`${cinematicAssets.loader}.webp`),
-          },
-          { weight: 0.42, promise: preloadPrimaryImages(true) },
-          { weight: 0.24, promise: waitForWebGLReady() },
-        ];
-    let completedWeight = seen ? 0.18 : 0;
-
-    const tracked = tasks.map(({ promise, weight }) =>
-      Promise.resolve(promise)
-        .catch(() => undefined)
-        .then(() => {
-          completedWeight += weight;
-          if (!cancelled && !finishing) {
-            setProgress(Math.min(96, Math.round(completedWeight * 96)));
-          }
-        }),
-    );
-
     const finish = async () => {
       await Promise.race([
-        Promise.allSettled(tracked),
+        document.fonts.ready.catch(() => undefined),
         new Promise((resolve) => window.setTimeout(resolve, timing.maximum)),
       ]);
       if (cancelled) return;
@@ -189,7 +106,6 @@ export function SiteLoader() {
       await new Promise((resolve) => window.setTimeout(resolve, remaining));
       if (cancelled) return;
 
-      finishing = true;
       setProgress(100);
       setPhase("opening");
       rememberLoader();

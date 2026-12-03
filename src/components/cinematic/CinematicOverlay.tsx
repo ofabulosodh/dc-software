@@ -68,9 +68,7 @@ export function CinematicOverlay() {
             aria-labelledby="cinematic-title"
           >
             <div className="cinematic-copy cinematic-copy--left">
-              <p className="cinematic-kicker">
-                Engenharia digital · DC Software
-              </p>
+              <p className="cinematic-kicker">DC Software · Barbacena, MG</p>
               <CinematicTitle
                 as="h1"
                 id="cinematic-title"
@@ -80,9 +78,8 @@ export function CinematicOverlay() {
                 Nós construímos o próximo nível.
               </CinematicTitle>
               <p className="cinematic-lead">
-                Engenharia digital, inteligência artificial e experiências
-                construídas para empresas que querem crescer com estrutura,
-                inteligência e controle.
+                Desenvolvemos sites, sistemas sob medida e automações com IA
+                para empresas em todo o Brasil.
               </p>
               <div className="cinematic-actions">
                 <a href="#manifesto">Explorar a experiência</a>
@@ -256,7 +253,11 @@ export function CinematicOverlay() {
             </CinematicTitle>
           </div>
           <div className="cinematic-cases__list">
-            {caseStudies.map((caseStudy) => (
+            <Link href="/cases">
+              <span>Portfólio da DC Software</span>
+              <strong>Ver todos os projetos ↗</strong>
+            </Link>
+            {caseStudies.slice(0, 4).map((caseStudy) => (
               <Link href={`/cases/${caseStudy.slug}`} key={caseStudy.slug}>
                 <span>{caseStudy.category}</span>
                 <strong>{caseStudy.title}</strong>

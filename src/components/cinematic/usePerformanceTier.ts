@@ -1,6 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {
+  compactViewport,
+  prefersLightVisuals,
+  reducedMotion,
+} from "@/lib/visual-preferences";
 
 export type PerformanceTier = "high" | "medium" | "low";
 
@@ -14,20 +19,20 @@ type PerformanceProfile = {
 function supportsWebGL() {
   try {
     const canvas = document.createElement("canvas");
-    return Boolean(
-      window.WebGLRenderingContext &&
-      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl")),
-    );
+    const context = canvas.getContext("webgl2", {
+      failIfMajorPerformanceCaveat: true,
+    });
+    if (!context) return false;
+    context.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }
 }
 
-function detectProfile(): PerformanceProfile {
-  const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  const mobile = window.matchMedia("(max-width: 760px)").matches;
+function detectProfile(hasWebGL: () => boolean): PerformanceProfile {
+  const mobile = window.matchMedia(compactViewport).matches;
+  const lite = prefersLightVisuals();
   const cores = navigator.hardwareConcurrency || 4;
   const memory =
     "deviceMemory" in navigator && typeof navigator.deviceMemory === "number"
@@ -40,8 +45,8 @@ function detectProfile(): PerformanceProfile {
 
   return {
     tier,
-    reducedMotion,
-    webgl: supportsWebGL(),
+    reducedMotion: lite,
+    webgl: !lite && hasWebGL(),
     ready: true,
   };
 }
@@ -55,20 +60,23 @@ export function usePerformanceTier() {
   });
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionQuery = window.matchMedia(reducedMotion);
+    const compactQuery = window.matchMedia(compactViewport);
+    let frame = 0;
+    let webgl: boolean | undefined;
     const update = () => {
-      const frame = window.requestAnimationFrame(() => {
-        setProfile(detectProfile());
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        setProfile(detectProfile(() => (webgl ??= supportsWebGL())));
       });
-      return () => window.cancelAnimationFrame(frame);
     };
-    const cancelFrame = update();
+    update();
     motionQuery.addEventListener("change", update);
-    window.addEventListener("resize", update);
+    compactQuery.addEventListener("change", update);
     return () => {
-      cancelFrame();
+      window.cancelAnimationFrame(frame);
       motionQuery.removeEventListener("change", update);
-      window.removeEventListener("resize", update);
+      compactQuery.removeEventListener("change", update);
     };
   }, []);
 

@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { usePathname } from "next/navigation";
+import { prefersLightVisuals } from "@/lib/visual-preferences";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -15,18 +16,12 @@ export function InternalScrollDirector() {
       const main = document.querySelector("main");
       if (!main || main.querySelector(".cinematic-experience")) return;
 
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
+      if (prefersLightVisuals()) return;
       const scenes = gsap.utils.toArray<HTMLElement>(
         "main > section, [data-scroll-scene]",
       );
 
       document.body.dataset.internalJourney = "true";
-      if (reducedMotion) {
-        scenes.forEach((scene) => (scene.dataset.sceneVisible = "true"));
-        return;
-      }
 
       const cleanups = scenes.map((scene, index) => {
         scene.style.setProperty("--scene-index", String(index));

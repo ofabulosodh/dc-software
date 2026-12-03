@@ -26,6 +26,8 @@ export type CaseStudy = {
   challenge: string;
   architecture: string[];
   flows: string[];
+  serviceSlug: string;
+  liveUrl?: string;
 };
 
 export type InsightSection = {

@@ -5,9 +5,9 @@ import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Nós construímos o próximo nível",
+  title: "Sites, sistemas e automação em Barbacena, MG",
   description:
-    "Engenharia digital, inteligência artificial e experiências construídas para empresas que querem crescer com estrutura, inteligência e controle.",
+    "A DC Software desenvolve sites, sistemas sob medida e automações com IA em Barbacena, Minas Gerais, com atendimento a empresas de todo o Brasil.",
   path: "/",
   englishPath: "/en",
 });
